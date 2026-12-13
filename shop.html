@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop — PrintLab</title>
+<meta name="description" content="Shop PrintLab ready products: custom T-shirts, mugs, hoodies, jerseys, plates, sweatshirts and tote bags. Prices in Taka, live designer on every product.">
+<meta name="theme-color" content="#10141b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310141b'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='36' font-weight='800' fill='%23ff5a1f' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="announce">Live preview on every product &nbsp;·&nbsp; Front &amp; back printing &nbsp;·&nbsp; <b>10% off</b> first order with code <b>PRINT10</b></div>
+<header class="site">
+  <div class="wrap topbar">
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+    <a class="logo" href="index.html">Print<span>Lab</span></a>
+    <nav class="main" id="mainNav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="designer.html">Customize</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="search"><input id="searchBox" type="text" placeholder="Search products…" aria-label="Search products"></div>
+    <a class="iconbtn" href="dashboard.html" title="My designs and orders">Account</a>
+    <button class="iconbtn" id="cartBtn">Cart <span class="cartcount" id="cartCount">0</span></button>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="page-hero"><div class="wrap">
+  <p class="crumbs"><a href="index.html">Home</a> &nbsp;/&nbsp; Shop</p>
+  <p class="eyebrow">PrintLab Shop</p>
+  <h1>Ready products, ready to make yours</h1>
+  <p>Buy as-is, or press Customize and design it live — front and back, with the price updating as you work. All prices in Taka (৳).</p>
+</div></section>
+
+<section><div class="wrap">
+  <div class="chips" id="catChips">
+    <button class="chip active" data-cat="all">All Products</button>
+    <button class="chip" data-cat="apparel">Apparel</button>
+    <button class="chip" data-cat="drinkware">Drinkware</button>
+    <button class="chip" data-cat="home">Home</button>
+    <button class="chip" data-cat="accessories">Accessories</button>
+  </div>
+  <div class="grid" id="productGrid"></div>
+  <div class="cta-banner" style="margin-top:44px">
+    <div><h2>Have your own artwork?</h2><p>Upload a PNG, JPG or SVG in the live designer, place it exactly where you want, and see the final price before you order.</p></div>
+    <a class="btn" href="designer.html">Open Live Designer →</a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="foot">
+    <div>
+      <a class="logo" href="index.html" style="color:#fff">Print<span>Lab</span></a>
+      <p>Custom print-on-demand: T-shirts, mugs, hoodies, jerseys, plates and more — designed by you, printed for you.</p>
+      <p class="note">Demo build: prices in Taka (৳), no real payments yet. Contact: hello@printlab.example</p>
+    </div>
+    <div><h4>Shop</h4>
+      <a href="shop.html?cat=apparel">Apparel</a>
+      <a href="shop.html?cat=drinkware">Mugs</a>
+      <a href="shop.html?cat=home">Home</a>
+      <a href="shop.html?cat=accessories">Accessories</a>
+      <a href="shop.html">All Products</a>
+    </div>
+    <div><h4>Company</h4>
+      <a href="about.html">About PrintLab</a>
+      <a href="contact.html">Contact Us</a>
+      <a href="designer.html">Live Designer</a>
+      <a href="dashboard.html">My Designs &amp; Orders</a>
+    </div>
+    <div><h4>Help</h4>
+      <a href="about.html#how">How It Works</a>
+      <a href="contact.html#faq">FAQ</a>
+      <a href="admin.html">Admin (demo)</a>
+      <a href="#top">Back to top</a>
+    </div>
+  </div>
+  <div class="foot-bottom"><span>© 2026 PrintLab. All rights reserved.</span><span>Design It Your Way, Print It Your Style.</span></div>
+</div></footer>
+
+<div class="drawer" id="cartDrawer" aria-label="Shopping cart"><div class="scrim" id="cartScrim"></div><div class="panelbox">
+  <h2 style="margin-top:0">Your Cart</h2><div id="cartItems"></div>
+  <div style="display:flex;gap:8px;margin-top:6px"><input type="text" id="couponInput" placeholder="Coupon code (try PRINT10)"><button class="btn ghost small" id="couponBtn">Apply</button></div>
+  <p id="couponMsg" class="note"></p>
+  <div class="pricebox" id="cartTotals" style="margin-top:12px"></div>
+  <button class="btn" id="checkoutBtn" style="width:100%;margin-top:14px">Checkout</button>
+  <button class="btn ghost" id="closeCartBtn" style="width:100%;margin-top:8px">Continue Shopping</button>
+</div></div>
+
+<div class="modal" id="checkoutModal"><div class="box">
+  <h2 style="margin-top:0">Checkout</h2>
+  <p class="note">Demo checkout — no payment is taken. Fill in your details to place the order and get an order confirmation.</p>
+  <form id="checkoutForm">
+    <label>Full name</label><input type="text" required id="coName" placeholder="Your name">
+    <label>Email</label><input type="email" required id="coEmail" placeholder="you@example.com">
+    <label>Delivery address</label><textarea required id="coAddress" rows="3" placeholder="House, road, area, city"></textarea>
+    <label>Payment method (demo)</label><select id="coPay"><option>Cash on delivery</option><option>bKash (demo)</option><option>Card (demo — not charged)</option></select>
+    <div id="checkoutSummary" style="margin:14px 0"></div>
+    <button class="btn" type="submit" style="width:100%">Place Order</button>
+    <button class="btn ghost" type="button" id="cancelCheckout" style="width:100%;margin-top:8px">Cancel</button>
+  </form>
+  <div id="orderDone" style="display:none"></div>
+</div></div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>

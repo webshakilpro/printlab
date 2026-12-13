@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Customize — Live Product Designer | PrintLab</title>
+<meta name="description" content="Design custom T-shirts, mugs, hoodies and more live: upload art, add text and stickers, front and back, with instant Taka pricing.">
+<meta name="theme-color" content="#10141b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310141b'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='36' font-weight='800' fill='%23ff5a1f' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
+</head>
+<body>
+<div class="announce">Live preview on every product &nbsp;·&nbsp; Front &amp; back printing &nbsp;·&nbsp; <b>10% off</b> first order with code <b>PRINT10</b></div>
+<header class="site">
+  <div class="wrap topbar">
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+    <a class="logo" href="index.html">Print<span>Lab</span></a>
+    <nav class="main" id="mainNav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="designer.html">Customize</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="search"><input id="searchBox" type="text" placeholder="Search products…" aria-label="Search products"></div>
+    <a class="iconbtn" href="dashboard.html" title="My designs and orders">Account</a>
+    <button class="iconbtn" id="cartBtn">Cart <span class="cartcount" id="cartCount">0</span></button>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="page-hero"><div class="wrap">
+  <p class="crumbs"><a href="index.html">Home</a> &nbsp;/&nbsp; Customize</p>
+  <p class="eyebrow">Live Product Designer</p>
+  <h1>Customize it live</h1>
+  <p>Your design appears on the actual product preview as you work. Drag, resize and rotate anything on the canvas — front and back are separate, and the price updates instantly.</p>
+</div></section>
+
+<section><div class="wrap">
+  <div class="designer"><div class="designer-grid">
+    <div class="panel">
+      <div class="group"><h3>1 · Product</h3>
+        <label for="dProduct">Product</label><select id="dProduct"></select>
+        <label style="margin-top:12px">Colour</label><div class="swatches" id="dColors"></div>
+        <label for="dSize" style="margin-top:12px">Size</label><select id="dSize"></select>
+      </div>
+      <div class="group"><h3>2 · Templates &amp; Stickers</h3><div class="tpl" id="tplBtns"></div></div>
+      <div class="group"><h3>3 · Upload Image</h3>
+        <label class="upload-box">Choose PNG / JPG / SVG<small>Tap to browse your files · max 5 MB</small><input type="file" id="uploadInput" accept=".png,.jpg,.jpeg,.svg" hidden></label>
+        <p class="note" style="margin-top:10px">SVG uploads stay sharp; photos are used as-is. By uploading, confirm you own the artwork or have permission to print it.</p>
+      </div>
+      <div class="group"><h3>4 · Add Text</h3>
+        <input type="text" id="textInput" placeholder="Your text, e.g. Dream Big" value="Dream Big">
+        <div style="display:flex;gap:8px;margin-top:9px"><select id="fontSelect" aria-label="Font"><option>Arial</option><option>Georgia</option><option>Impact</option><option>Courier New</option><option>Comic Sans MS</option><option>Times New Roman</option></select><input type="color" id="textColor" value="#111827" style="width:54px;padding:4px" aria-label="Text colour"></div>
+        <div style="display:flex;gap:8px;margin-top:9px"><input type="number" id="textSize" value="36" min="10" max="120" title="Font size" aria-label="Font size"><button class="btn small" id="addTextBtn" style="flex:none">Add Text</button></div>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="viewtabs" role="tablist" aria-label="Product side"><button class="active" data-view="front">Front</button><button data-view="back">Back</button></div>
+      <div class="mock" id="mockWrap"><div id="productSvg"></div><div class="printarea" id="printArea"><canvas id="designCanvas" width="360" height="300"></canvas></div></div>
+      <p class="hint">Drag designs inside the dashed print area. Use the corner handles to resize and rotate. The dashed line is a guide only — it will not be printed.</p>
+      <p id="fabricStatus" class="note"></p>
+    </div>
+    <div class="panel right">
+      <div class="group"><h3>Selected Design</h3>
+        <label for="scaleRange">Scale</label><input type="range" id="scaleRange" min="20" max="200" value="100">
+        <label for="rotRange" style="margin-top:10px">Rotation (°)</label><input type="range" id="rotRange" min="-180" max="180" value="0">
+        <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+          <button class="btn ghost small" id="dupBtn">Duplicate</button>
+          <button class="btn ghost small" id="fwdBtn">Bring Forward</button>
+          <button class="btn ghost small" id="delBtn">Delete Selected</button>
+          <button class="btn ghost small" id="clearBtn">Clear Side</button>
+        </div>
+      </div>
+      <div class="group"><h3>Price (৳)</h3>
+        <div class="pricebox" id="priceBox"></div>
+        <label for="qtyInput" style="margin-top:14px">Quantity</label>
+        <div class="qtyrow"><input type="number" id="qtyInput" value="1" min="1" max="99"><span class="note">3+ save 5% · 5+ save 10%</span></div>
+      </div>
+      <button class="btn" id="addToCartBtn" style="width:100%">Add to Cart</button>
+      <button class="btn ghost" id="saveDesignBtn" style="width:100%;margin-top:9px">Save Design</button>
+      <p class="note" style="margin-top:12px">Adding to cart keeps your front/back design, colour, size and price breakdown attached to that item. You can edit it from the cart before checkout.</p>
+    </div>
+  </div></div>
+  <p class="note" style="margin-top:16px;text-align:center">Tip: design the front, switch to <b>Back</b>, and add a name or number — back-side printing is ৳150. Large designs add ৳100.</p>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="foot">
+    <div>
+      <a class="logo" href="index.html" style="color:#fff">Print<span>Lab</span></a>
+      <p>Custom print-on-demand: T-shirts, mugs, hoodies, jerseys, plates and more — designed by you, printed for you.</p>
+      <p class="note">Demo build: prices in Taka (৳), no real payments yet. Contact: hello@printlab.example</p>
+    </div>
+    <div><h4>Shop</h4>
+      <a href="shop.html?cat=apparel">Apparel</a>
+      <a href="shop.html?cat=drinkware">Mugs</a>
+      <a href="shop.html?cat=home">Home</a>
+      <a href="shop.html?cat=accessories">Accessories</a>
+      <a href="shop.html">All Products</a>
+    </div>
+    <div><h4>Company</h4>
+      <a href="about.html">About PrintLab</a>
+      <a href="contact.html">Contact Us</a>
+      <a href="designer.html">Live Designer</a>
+      <a href="dashboard.html">My Designs &amp; Orders</a>
+    </div>
+    <div><h4>Help</h4>
+      <a href="about.html#how">How It Works</a>
+      <a href="contact.html#faq">FAQ</a>
+      <a href="admin.html">Admin (demo)</a>
+      <a href="#top">Back to top</a>
+    </div>
+  </div>
+  <div class="foot-bottom"><span>© 2026 PrintLab. All rights reserved.</span><span>Design It Your Way, Print It Your Style.</span></div>
+</div></footer>
+
+<div class="drawer" id="cartDrawer" aria-label="Shopping cart"><div class="scrim" id="cartScrim"></div><div class="panelbox">
+  <h2 style="margin-top:0">Your Cart</h2><div id="cartItems"></div>
+  <div style="display:flex;gap:8px;margin-top:6px"><input type="text" id="couponInput" placeholder="Coupon code (try PRINT10)"><button class="btn ghost small" id="couponBtn">Apply</button></div>
+  <p id="couponMsg" class="note"></p>
+  <div class="pricebox" id="cartTotals" style="margin-top:12px"></div>
+  <button class="btn" id="checkoutBtn" style="width:100%;margin-top:14px">Checkout</button>
+  <button class="btn ghost" id="closeCartBtn" style="width:100%;margin-top:8px">Continue Shopping</button>
+</div></div>
+
+<div class="modal" id="checkoutModal"><div class="box">
+  <h2 style="margin-top:0">Checkout</h2>
+  <p class="note">Demo checkout — no payment is taken. Fill in your details to place the order and get an order confirmation.</p>
+  <form id="checkoutForm">
+    <label>Full name</label><input type="text" required id="coName" placeholder="Your name">
+    <label>Email</label><input type="email" required id="coEmail" placeholder="you@example.com">
+    <label>Delivery address</label><textarea required id="coAddress" rows="3" placeholder="House, road, area, city"></textarea>
+    <label>Payment method (demo)</label><select id="coPay"><option>Cash on delivery</option><option>bKash (demo)</option><option>Card (demo — not charged)</option></select>
+    <div id="checkoutSummary" style="margin:14px 0"></div>
+    <button class="btn" type="submit" style="width:100%">Place Order</button>
+    <button class="btn ghost" type="button" id="cancelCheckout" style="width:100%;margin-top:8px">Cancel</button>
+  </form>
+  <div id="orderDone" style="display:none"></div>
+</div></div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>

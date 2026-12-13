@@ -3,153 +3,133 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PrintLab — Custom T-Shirts, Mugs, Hoodies &amp; More</title>
-<meta name="description" content="PrintLab: design your own custom T-shirts, mugs, hoodies, jerseys and plates with a live product designer. Upload art, add text, preview instantly and order.">
+<title>PrintLab — Custom T-Shirts, Mugs, Hoodies & More</title>
+<meta name="description" content="PrintLab: design your own custom T-shirts, mugs, hoodies, jerseys and plates with a live product designer. Prices in Taka. Upload art, add text, preview instantly and order.">
+<meta name="theme-color" content="#10141b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310141b'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='36' font-weight='800' fill='%23ff5a1f' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
 </head>
 <body>
+<div class="announce">Live preview on every product &nbsp;·&nbsp; Front &amp; back printing &nbsp;·&nbsp; <b>10% off</b> first order with code <b>PRINT10</b></div>
 <header class="site">
   <div class="wrap topbar">
-    <a class="logo" href="#top">Print<span>Lab</span></a>
-    <nav class="main">
-      <a href="#shop">Shop</a><a href="#designer">Customize</a><a href="#how">How It Works</a><a href="#dashboard">My Designs</a><a href="#admin">Admin</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+    <a class="logo" href="index.html">Print<span>Lab</span></a>
+    <nav class="main" id="mainNav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="designer.html">Customize</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
     </nav>
-    <div class="search"><input id="searchBox" type="text" placeholder="Search products…"></div>
-    <button class="iconbtn" id="accountBtn" title="My account / orders">Account</button>
+    <div class="search"><input id="searchBox" type="text" placeholder="Search products…" aria-label="Search products"></div>
+    <a class="iconbtn" href="dashboard.html" title="My designs and orders">Account</a>
     <button class="iconbtn" id="cartBtn">Cart <span class="cartcount" id="cartCount">0</span></button>
   </div>
 </header>
 
 <main id="top">
-<section class="hero"><div class="wrap">
-  <p class="eyebrow">Custom Print-on-Demand</p>
-  <h1>Design It Your Way, Print It Your Style.</h1>
-  <p>Pick a ready product, add your own art, text and stickers on the live designer, save your design — then turn it into an order in minutes.</p>
-  <p style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#shop">Shop Ready Products</a><a class="btn ghost" href="#designer" style="background:#fff">Start Designing →</a></p>
-</div></section>
-
-<section id="shop"><div class="wrap">
-  <p class="eyebrow">Shop by Category</p>
-  <h2>Popular Products</h2>
-  <p class="sub">Ready products — buy as-is, or open any product in the live designer and make it yours.</p>
-  <div class="chips" id="catChips">
-    <button class="chip active" data-cat="all">All</button>
-    <button class="chip" data-cat="apparel">Apparel</button>
-    <button class="chip" data-cat="drinkware">Drinkware</button>
-    <button class="chip" data-cat="home">Home</button>
-    <button class="chip" data-cat="accessories">Accessories</button>
+<section class="hero"><div class="wrap hero-grid">
+  <div>
+    <p class="eyebrow">Custom Print-on-Demand</p>
+    <h1>Design It Your Way, <span class="hl">Print It Your Style.</span></h1>
+    <p class="lead">Pick a ready product, add your own art, text and stickers on the live designer, save your design — then turn it into an order in minutes.</p>
+    <div class="hero-cta"><a class="btn" href="shop.html">Shop Ready Products</a><a class="btn ghost" href="designer.html">Start Designing →</a></div>
+    <div class="hero-stats">
+      <div><b>7</b><span>Ready products</span></div>
+      <div><b>৳350</b><span>Prices from</span></div>
+      <div><b>Front + Back</b><span>Two-side printing</span></div>
+      <div><b>Live</b><span>Price updates as you design</span></div>
+    </div>
   </div>
-  <div class="grid" id="productGrid"></div>
+  <div class="hero-visual">
+    <div class="hero-card"><svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Custom T-shirt preview">
+<path d="M70 30 L40 45 L20 85 L45 98 L52 82 L52 175 L148 175 L148 82 L155 98 L180 85 L160 45 L130 30 Q100 52 70 30Z" fill="#111827" stroke="#cbd5e1"/>
+<path d="M88 32 Q100 46 112 32" fill="none" stroke="#374151"/>
+<text x="100" y="104" text-anchor="middle" font-family="Arial" font-size="17" font-weight="800" fill="#ffffff">Dream Big</text>
+<path d="M100 116 l4.7 9.5 10.5 1.5 -7.6 7.4 1.8 10.4 -9.4 -4.9 -9.4 4.9 1.8 -10.4 -7.6 -7.4 10.5 -1.5Z" fill="#f59e0b"/>
+</svg></div>
+    <div class="hero-chip c1"><span class="dot"></span><span>Live preview<small>Exactly what gets printed</small></span></div>
+    <div class="hero-chip c2"><span>Custom T-Shirt<small>From ৳550 + printing ৳150</small></span></div>
+  </div>
 </div></section>
 
-<section id="designer" style="padding-top:10px"><div class="wrap">
-  <p class="eyebrow">Live Product Designer</p>
-  <h2>Customize It Live</h2>
-  <p class="sub">Your design appears on the actual product preview as you work. Drag, resize and rotate anything on the canvas. Front and back are separate.</p>
-  <div class="designer"><div class="designer-grid">
-    <div class="panel">
-      <div class="group"><h3>1 · Product</h3><label>Product</label><select id="dProduct"></select>
-      <label style="margin-top:10px">Color</label><div class="swatches" id="dColors"></div>
-      <label style="margin-top:10px">Size</label><select id="dSize"></select></div>
-      <div class="group"><h3>2 · Templates</h3><div class="tpl" id="tplBtns"></div></div>
-      <div class="group"><h3>3 · Upload Image</h3>
-        <label class="btn ghost small" style="text-align:center;cursor:pointer">Choose PNG / JPG / SVG<input type="file" id="uploadInput" accept=".png,.jpg,.jpeg,.svg" hidden></label>
-        <p class="note">Max 5 MB. SVG uploads stay sharp; photos are used as-is. By uploading, confirm you own the artwork or have permission to print it.</p></div>
-      <div class="group"><h3>4 · Add Text</h3>
-        <input type="text" id="textInput" placeholder="Your text, e.g. Dream Big" value="Dream Big">
-        <div style="display:flex;gap:8px;margin-top:8px"><select id="fontSelect"><option>Arial</option><option>Georgia</option><option>Impact</option><option>Courier New</option><option>Comic Sans MS</option><option>Times New Roman</option></select><input type="color" id="textColor" value="#111827" style="width:52px;padding:4px"></div>
-        <div style="display:flex;gap:8px;margin-top:8px"><input type="number" id="textSize" value="36" min="10" max="120" title="Font size"><button class="btn small" id="addTextBtn">Add Text</button></div></div>
-    </div>
-    <div class="stage">
-      <div class="viewtabs"><button class="active" data-view="front">Front</button><button data-view="back">Back</button></div>
-      <div class="mock" id="mockWrap"><div id="productSvg"></div><div class="printarea" id="printArea"><canvas id="designCanvas" width="360" height="300"></canvas></div></div>
-      <p class="hint">Drag designs inside the dashed print area. Use the corner handles to resize and rotate. The dashed line is a guide only — it will not be printed.</p>
-      <p id="fabricStatus" class="note"></p>
-    </div>
-    <div class="panel right">
-      <h3>Selected Design</h3>
-      <div class="group">
-        <label>Scale</label><input type="range" id="scaleRange" min="20" max="200" value="100">
-        <label>Rotation (°)</label><input type="range" id="rotRange" min="-180" max="180" value="0">
-        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
-          <button class="btn ghost small" id="dupBtn">Duplicate</button>
-          <button class="btn ghost small" id="fwdBtn">Bring Forward</button>
-          <button class="btn ghost small" id="delBtn">Delete Selected</button>
-          <button class="btn ghost small" id="clearBtn">Clear Side</button>
-        </div>
-      </div>
-      <h3>Price</h3>
-      <div class="pricebox" id="priceBox"></div>
-      <div class="group" style="margin-top:14px"><label>Quantity</label>
-        <div class="qtyrow"><input type="number" id="qtyInput" value="1" min="1" max="99"><span class="note">3+ save 5% · 5+ save 10%</span></div></div>
-      <button class="btn" id="addToCartBtn" style="width:100%">Add to Cart</button>
-      <button class="btn ghost" id="saveDesignBtn" style="width:100%;margin-top:8px">Save Design</button>
-      <p class="note">Adding to cart keeps your front/back design, colors, size and price breakdown attached to that item. You can edit it from the cart before checkout.</p>
-    </div>
-  </div></div>
-</div></section>
+<div class="trust"><div class="wrap trust-grid">
+  <div class="trust-item"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></div><div><b>Live preview</b><span>See your design on the product as you work</span></div></div>
+  <div class="trust-item"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3h13v13M21 3l-9 9M16 21H3V8M3 21l9-9"/></svg></div><div><b>Front &amp; back printing</b><span>Design both sides, priced clearly</span></div></div>
+  <div class="trust-item"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg></div><div><b>Save &amp; reorder</b><span>Keep designs and order again in clicks</span></div></div>
+  <div class="trust-item"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></div><div><b>Print-ready artwork</b><span>Download front &amp; back PNGs from orders</span></div></div>
+</div></div>
 
-<section id="featured"><div class="wrap">
-  <p class="eyebrow">Featured Designs</p><h2>Best Selling Products</h2><p class="sub">Customer favourites, ready to customize.</p>
+<section><div class="wrap">
+  <div class="sec-head"><div><p class="eyebrow">Shop by Category</p><h2>Popular Products</h2><p class="sub">Ready products — buy as-is, or open any product in the live designer and make it yours.</p></div><a class="btn ghost" href="shop.html">View All Products →</a></div>
   <div class="grid" id="featuredGrid"></div>
 </div></section>
+<section id="how" style="padding-top:6px"><div class="wrap">
+  <p class="eyebrow">How It Works</p><h2>From idea to printed product</h2><p class="sub">Four simple steps — no design skills needed.</p>
+  
+<div class="steps">
+  <div class="step"><b>01</b><h3>Pick a product</h3><p>Choose a T-shirt, mug, hoodie, jersey, plate, sweatshirt or tote bag — and a colour and size.</p></div>
+  <div class="step"><b>02</b><h3>Design it live</h3><p>Upload art, add text and stickers, and arrange everything on the front and back preview.</p></div>
+  <div class="step"><b>03</b><h3>Save &amp; order</h3><p>Save your design, add it to the cart, and check out. Your design stays attached to the order.</p></div>
+  <div class="step"><b>04</b><h3>We print &amp; ship</h3><p>Your print-ready artwork goes to production exactly as you previewed it.</p></div>
+</div>
 
-<section id="how"><div class="wrap">
-  <p class="eyebrow">How It Works</p><h2>From idea to printed product</h2>
-  <div class="steps">
-    <div class="step"><b>01</b><h3>Pick a product</h3><p>Choose a T-shirt, mug, hoodie, jersey, plate, sweatshirt or tote bag — and a color and size.</p></div>
-    <div class="step"><b>02</b><h3>Design it live</h3><p>Upload art, add text and stickers, and arrange everything on the front and back preview.</p></div>
-    <div class="step"><b>03</b><h3>Save &amp; order</h3><p>Save your design, add it to the cart, and check out. Your design stays attached to the order.</p></div>
-    <div class="step"><b>04</b><h3>We print &amp; ship</h3><p>Your print-ready artwork goes to production exactly as you previewed it.</p></div>
-  </div>
+</div></section>
+<section style="padding-top:6px"><div class="wrap">
+  <p class="eyebrow">Customer Reviews</p><h2>Loved by people who made it theirs</h2><p class="sub">Real orders, real designs, zero surprises.</p>
+  
+<div class="reviews">
+  <div class="review"><div class="stars">★★★★★</div><p>“The live preview is exactly what arrived. I moved my logo around until it sat perfectly — no surprises.”</p><b>— Rina, custom hoodie</b></div>
+  <div class="review"><div class="stars">★★★★★</div><p>“Ordered matching jerseys for our team. Front and back printing was easy, and the price updated as I designed.”</p><b>— Tanvir, team jerseys</b></div>
+  <div class="review"><div class="stars">★★★★★</div><p>“Saved my mug design, reordered in two clicks for a gift. Brilliant.”</p><b>— Farah, photo mug</b></div>
+</div>
+
 </div></section>
 
-<section id="reviews"><div class="wrap">
-  <p class="eyebrow">Customer Reviews</p><h2>Loved by people who made it theirs</h2>
-  <div class="reviews">
-    <div class="review">★★★★★<p>“The live preview is exactly what arrived. I moved my logo around until it sat perfectly — no surprises.”</p><b>— Rina, custom hoodie</b></div>
-    <div class="review">★★★★★<p>“Ordered matching jerseys for our team. Front and back printing was easy, and the price updated as I designed.”</p><b>— Tanvir, team jerseys</b></div>
-    <div class="review">★★★★★<p>“Saved my mug design, reordered in two clicks for a gift. Brilliant.”</p><b>— Farah, photo mug</b></div>
-  </div>
-</div></section>
-
-<section id="dashboard"><div class="wrap">
-  <p class="eyebrow">Customer Dashboard (demo)</p><h2>My Designs &amp; Orders</h2>
-  <p class="sub">Saved in this browser only — this demo build has no accounts or real payments. Your saved designs and orders live here until you clear browser data.</p>
-  <div class="tabs"><button class="active" data-tab="designs">Saved Designs</button><button data-tab="orders">Order History</button></div>
-  <div id="designsTab"></div>
-  <div id="ordersTab" style="display:none"></div>
-</div></section>
-
-<section id="admin"><div class="wrap">
-  <p class="eyebrow">Admin Dashboard (demo)</p><h2>Manage Prices &amp; Orders</h2>
-  <p class="sub">Change a price and it updates everywhere instantly. Download print-ready artwork from any order.</p>
-  <div class="card" style="padding:20px">
-    <h3 style="margin-top:0">Pricing configuration</h3>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px" id="adminPrices"></div>
-    <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn small" id="saveConfigBtn">Save Prices</button><button class="btn ghost small" id="resetConfigBtn">Reset to Defaults</button></div>
-    <h3 style="margin-top:26px">Orders in this browser</h3>
-    <div id="adminOrders"></div>
-  </div>
-</div></section>
-
-<section><div class="wrap"><div class="newsletter">
-  <div><h2 style="margin:0 0 6px">Get 10% off your first custom order</h2><p style="margin:0;color:#d1d5db">Design ideas, new products and offers. No spam.</p></div>
-  <form id="newsForm"><input type="email" required placeholder="Your email address"><button class="btn" type="submit">Subscribe</button></form>
+<section style="padding-top:10px"><div class="wrap"><div class="newsletter">
+  <div><h2 style="margin:0 0 6px;color:#fff">Get 10% off your first custom order</h2><p style="margin:0;color:#cfd7e2">Design ideas, new products and offers. No spam.</p></div>
+  <form id="newsForm"><input type="email" required placeholder="Your email address" aria-label="Email address"><button class="btn" type="submit">Subscribe</button></form>
 </div><p id="newsMsg" class="note" style="margin-top:10px"></p></div></section>
+
 </main>
 
-<footer><div class="wrap foot">
-  <div><a class="logo" href="#top" style="color:#fff">Print<span>Lab</span></a><p>Custom print-on-demand: T-shirts, mugs, hoodies, jerseys, plates and more — designed by you, printed for you.</p><p class="note">Demo build: no real payments. Contact: hello@printlab.example</p></div>
-  <div><h4>Shop</h4><a href="#shop">T-Shirts</a><a href="#shop">Mugs</a><a href="#shop">Hoodies</a><a href="#shop">Jerseys</a><a href="#shop">Plates</a></div>
-  <div><h4>Help</h4><a href="#how">How It Works</a><a href="#dashboard">My Designs</a><a href="#designer">Live Designer</a></div>
-  <div><h4>PrintLab</h4><a href="#admin">Admin (demo)</a><a href="#reviews">Reviews</a><a href="#top">Back to top</a></div>
-</div><div class="wrap"><p class="note">© 2026 PrintLab. All rights reserved.</p></div></footer>
+<footer><div class="wrap">
+  <div class="foot">
+    <div>
+      <a class="logo" href="index.html" style="color:#fff">Print<span>Lab</span></a>
+      <p>Custom print-on-demand: T-shirts, mugs, hoodies, jerseys, plates and more — designed by you, printed for you.</p>
+      <p class="note">Demo build: prices in Taka (৳), no real payments yet. Contact: hello@printlab.example</p>
+    </div>
+    <div><h4>Shop</h4>
+      <a href="shop.html?cat=apparel">Apparel</a>
+      <a href="shop.html?cat=drinkware">Mugs</a>
+      <a href="shop.html?cat=home">Home</a>
+      <a href="shop.html?cat=accessories">Accessories</a>
+      <a href="shop.html">All Products</a>
+    </div>
+    <div><h4>Company</h4>
+      <a href="about.html">About PrintLab</a>
+      <a href="contact.html">Contact Us</a>
+      <a href="designer.html">Live Designer</a>
+      <a href="dashboard.html">My Designs &amp; Orders</a>
+    </div>
+    <div><h4>Help</h4>
+      <a href="about.html#how">How It Works</a>
+      <a href="contact.html#faq">FAQ</a>
+      <a href="admin.html">Admin (demo)</a>
+      <a href="#top">Back to top</a>
+    </div>
+  </div>
+  <div class="foot-bottom"><span>© 2026 PrintLab. All rights reserved.</span><span>Design It Your Way, Print It Your Style.</span></div>
+</div></footer>
 
-<div class="drawer" id="cartDrawer"><div class="scrim" id="cartScrim"></div><div class="panelbox">
+<div class="drawer" id="cartDrawer" aria-label="Shopping cart"><div class="scrim" id="cartScrim"></div><div class="panelbox">
   <h2 style="margin-top:0">Your Cart</h2><div id="cartItems"></div>
-  <div style="display:flex;gap:8px"><input type="text" id="couponInput" placeholder="Coupon code (try PRINT10)"><button class="btn ghost small" id="couponBtn">Apply</button></div>
+  <div style="display:flex;gap:8px;margin-top:6px"><input type="text" id="couponInput" placeholder="Coupon code (try PRINT10)"><button class="btn ghost small" id="couponBtn">Apply</button></div>
   <p id="couponMsg" class="note"></p>
   <div class="pricebox" id="cartTotals" style="margin-top:12px"></div>
   <button class="btn" id="checkoutBtn" style="width:100%;margin-top:14px">Checkout</button>
@@ -158,19 +138,20 @@
 
 <div class="modal" id="checkoutModal"><div class="box">
   <h2 style="margin-top:0">Checkout</h2>
-  <p class="note">Demo checkout — no payment is taken. Fill in details to place the order and get an order confirmation.</p>
+  <p class="note">Demo checkout — no payment is taken. Fill in your details to place the order and get an order confirmation.</p>
   <form id="checkoutForm">
-    <label>Full name</label><input type="text" required id="coName">
-    <label>Email</label><input type="email" required id="coEmail">
-    <label>Delivery address</label><textarea required id="coAddress" rows="3"></textarea>
-    <label>Payment method (demo)</label><select id="coPay"><option>Cash on delivery</option><option>Card (demo — not charged)</option><option>bKash (demo)</option></select>
-    <div id="checkoutSummary" style="margin:12px 0"></div>
+    <label>Full name</label><input type="text" required id="coName" placeholder="Your name">
+    <label>Email</label><input type="email" required id="coEmail" placeholder="you@example.com">
+    <label>Delivery address</label><textarea required id="coAddress" rows="3" placeholder="House, road, area, city"></textarea>
+    <label>Payment method (demo)</label><select id="coPay"><option>Cash on delivery</option><option>bKash (demo)</option><option>Card (demo — not charged)</option></select>
+    <div id="checkoutSummary" style="margin:14px 0"></div>
     <button class="btn" type="submit" style="width:100%">Place Order</button>
     <button class="btn ghost" type="button" id="cancelCheckout" style="width:100%;margin-top:8px">Cancel</button>
   </form>
   <div id="orderDone" style="display:none"></div>
 </div></div>
 
+<div id="toast" role="status" aria-live="polite"></div>
 <script src="script.js"></script>
 </body>
 </html>
